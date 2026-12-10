@@ -1,0 +1,354 @@
+{
+ "sklearn_version": "1.8.0",
+ "n_rows_total": 148670,
+ "n_rows_used": 120526,
+ "n_train": 84368,
+ "n_test": 36158,
+ "base_rate": 0.16301047076979241,
+ "n_features": 38,
+ "leak": {
+  "base_rate_all": 0.24644514696979888,
+  "fields": [
+   {
+    "field": "rate_of_interest",
+    "n_missing": 36439,
+    "rate_missing": 1.0,
+    "rate_present": 0.0017820388306261194
+   },
+   {
+    "field": "Interest_rate_spread",
+    "n_missing": 36639,
+    "rate_missing": 1.0,
+    "rate_present": 0.0
+   },
+   {
+    "field": "Upfront_charges",
+    "n_missing": 39642,
+    "rate_missing": 0.9203874678371424,
+    "rate_present": 0.0014033092416626922
+   },
+   {
+    "field": "property_value",
+    "n_missing": 15098,
+    "rate_missing": 0.99986753212346,
+    "rate_present": 0.16128380199442996
+   },
+   {
+    "field": "dtir1",
+    "n_missing": 24121,
+    "rate_missing": 0.6761742879648439,
+    "rate_present": 0.16322090101084713
+   },
+   {
+    "field": "income",
+    "n_missing": 9150,
+    "rate_missing": 0.13540983606557377,
+    "rate_present": 0.2537270642201835
+   },
+   {
+    "field": "term",
+    "n_missing": 41,
+    "rate_missing": 0.36585365853658536,
+    "rate_present": 0.24641220757725613
+   }
+  ],
+  "auc_with_flags": 0.887796731077656,
+  "recall_with_flags": 0.6012554585152838,
+  "accuracy_with_flags": 0.8929396201878882,
+  "flag_importance_share": 0.6575108184236438,
+  "n_features_with_flags": 40,
+  "auc_after_fix": 0.8192757876148551
+ },
+ "comparison": [
+  {
+   "Model": "Gradient Boosting",
+   "Accuracy": 0.8806626472703136,
+   "Precision": 0.8182184602982668,
+   "Recall": 0.34441805225653205,
+   "F1": 0.4847761194029851,
+   "ROC-AUC": 0.8192757876148551
+  },
+  {
+   "Model": "Random Forest",
+   "Accuracy": 0.8785607611040434,
+   "Precision": 0.8265971316818774,
+   "Recall": 0.32270105191720394,
+   "F1": 0.4641854789505796,
+   "ROC-AUC": 0.8124266465285332
+  },
+  {
+   "Model": "Decision Tree",
+   "Accuracy": 0.7632612423253499,
+   "Precision": 0.3691854759568204,
+   "Recall": 0.6382762130980658,
+   "F1": 0.4677940810743596,
+   "ROC-AUC": 0.7677154113588904
+  },
+  {
+   "Model": "Logistic Regression",
+   "Accuracy": 0.7013938824050002,
+   "Precision": 0.30345546380181193,
+   "Recall": 0.6421784865965389,
+   "F1": 0.41215222954211356,
+   "ROC-AUC": 0.743546354909059
+  },
+  {
+   "Model": "K-Nearest Neighbors",
+   "Accuracy": 0.8500193594778472,
+   "Precision": 0.7190697674418605,
+   "Recall": 0.13115032236172378,
+   "F1": 0.221839575261874,
+   "ROC-AUC": 0.71546500119164
+  }
+ ],
+ "final": {
+  "name": "Gradient Boosting",
+  "params": {
+   "subsample": 0.85,
+   "n_estimators": 200,
+   "max_depth": 3,
+   "learning_rate": 0.1
+  },
+  "metrics": {
+   "Accuracy": 0.8805243652856906,
+   "Precision": 0.8173387096774194,
+   "Recall": 0.3439090600610791,
+   "F1": 0.4841175065679484,
+   "ROC-AUC": 0.8194002269901577
+  },
+  "confusion": [
+   [
+    29811,
+    453
+   ],
+   [
+    3867,
+    2027
+   ]
+  ],
+  "importance": [
+   [
+    "dtir1",
+    0.18230758673608158
+   ],
+   [
+    "loan_to_income_ratio",
+    0.10278670370535897
+   ],
+   [
+    "LTV",
+    0.08569593989378167
+   ],
+   [
+    "lump_sum_payment",
+    0.08493524227189493
+   ],
+   [
+    "income",
+    0.0686338437922296
+   ],
+   [
+    "type3",
+    0.05651382768087638
+   ],
+   [
+    "property_to_loan_ratio",
+    0.054010698324851
+   ],
+   [
+    "Credit_Worthiness",
+    0.05194647251995955
+   ],
+   [
+    "Neg_ammortization",
+    0.04930454322988093
+   ],
+   [
+    "submission_of_application",
+    0.04302299707439607
+   ],
+   [
+    "type2",
+    0.037825020161744265
+   ],
+   [
+    "business_or_commercial",
+    0.028020996163641274
+   ],
+   [
+    "p4",
+    0.02345623723710163
+   ],
+   [
+    "loan_amount",
+    0.022023685350489264
+   ],
+   [
+    "p3",
+    0.019320315268132562
+   ]
+  ]
+ },
+ "inputs": {
+  "ranges": {
+   "loan_amount": {
+    "min": 16500.0,
+    "max": 3576500.0,
+    "p01": 66500.0,
+    "p99": 844000.0
+   },
+   "property_value": {
+    "min": 18000.0,
+    "max": 16508000.0,
+    "p01": 88000.0,
+    "p99": 1858000.0
+   },
+   "income": {
+    "min": 0.0,
+    "max": 578580.0,
+    "p01": 1200.0,
+    "p99": 26460.0
+   },
+   "Credit_Score": {
+    "min": 500.0,
+    "max": 900.0,
+    "p01": 504.0,
+    "p99": 896.75
+   },
+   "dtir1": {
+    "min": 5.0,
+    "max": 61.0,
+    "p01": 8.0,
+    "p99": 60.0
+   },
+   "term": {
+    "min": 96.0,
+    "max": 360.0,
+    "p01": 180.0,
+    "p99": 360.0
+   }
+  },
+  "defaults": {
+   "loan_amount": 296500.0,
+   "property_value": 418000.0,
+   "income": 5820.0,
+   "Credit_Score": 699.0,
+   "dtir1": 39.0,
+   "term": 360.0,
+   "loan_limit": "cf",
+   "Gender": "Male",
+   "approv_in_adv": "nopre",
+   "loan_type": "type1",
+   "loan_purpose": "p3",
+   "Credit_Worthiness": "l1",
+   "open_credit": "nopc",
+   "business_or_commercial": "nob/c",
+   "Neg_ammortization": "not_neg",
+   "interest_only": "not_int",
+   "lump_sum_payment": "not_lpsm",
+   "construction_type": "sb",
+   "occupancy_type": "pr",
+   "total_units": "1U",
+   "credit_type": "CIB",
+   "co-applicant_credit_type": "CIB",
+   "age": "45-54",
+   "submission_of_application": "to_inst",
+   "Region": "North"
+  },
+  "categories": {
+   "loan_limit": [
+    "cf",
+    "ncf"
+   ],
+   "Gender": [
+    "Female",
+    "Joint",
+    "Male",
+    "Sex Not Available"
+   ],
+   "approv_in_adv": [
+    "nopre",
+    "pre"
+   ],
+   "loan_type": [
+    "type1",
+    "type2",
+    "type3"
+   ],
+   "loan_purpose": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "Credit_Worthiness": [
+    "l1",
+    "l2"
+   ],
+   "open_credit": [
+    "nopc",
+    "opc"
+   ],
+   "business_or_commercial": [
+    "b/c",
+    "nob/c"
+   ],
+   "Neg_ammortization": [
+    "neg_amm",
+    "not_neg"
+   ],
+   "interest_only": [
+    "int_only",
+    "not_int"
+   ],
+   "lump_sum_payment": [
+    "lpsm",
+    "not_lpsm"
+   ],
+   "construction_type": [
+    "mh",
+    "sb"
+   ],
+   "occupancy_type": [
+    "ir",
+    "pr",
+    "sr"
+   ],
+   "total_units": [
+    "1U",
+    "2U",
+    "3U",
+    "4U"
+   ],
+   "credit_type": [
+    "CIB",
+    "CRIF",
+    "EQUI",
+    "EXP"
+   ],
+   "co-applicant_credit_type": [
+    "CIB",
+    "EXP"
+   ],
+   "age": [
+    "<25",
+    "25-34",
+    "35-44",
+    "45-54",
+    "55-64",
+    "65-74",
+    ">74"
+   ],
+   "submission_of_application": [
+    "not_inst",
+    "to_inst"
+   ],
+   "Region": [
+    "North",
+    "North-East",
+    "central",
+    "south"
+   ]
+  }
+ }
+}

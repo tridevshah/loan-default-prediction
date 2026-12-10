@@ -1,0 +1,27 @@
+# Data -- don't commit the raw dataset (check Kaggle's license before
+# sharing it publicly; safest to keep it out of the repo either way)
+data/
+*.csv
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Saved models (if you export one later with joblib/pickle)
+*.pkl
+*.joblib
+# ...except the model the Streamlit app loads
+!models/model.joblib
