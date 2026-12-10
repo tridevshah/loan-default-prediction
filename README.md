@@ -1,11 +1,9 @@
 # Loan Default Prediction
 
-<!-- Uncomment and paste your Streamlit URL once deployed:
-**[Live demo](https://YOUR-APP-NAME.streamlit.app)** — check a loan, see how the model performs, and read about the data leak I found.
--->
+**[Live demo](https://loan-default-studio.streamlit.app/)** — check a loan, see how the model performs, and read about the data leak I found.
 
 ## About the Project
-This project predicts whether a loan is likely to default using machine learning, and wraps the final model in a small Streamlit app.
+This project predicts whether a loan is likely to default using machine learning, and wraps the final model in a Streamlit dashboard.
 
 I worked on the dataset by first checking the data, finding missing values and duplicates, and understanding the target variable. After that, I cleaned the data, handled missing values, encoded categorical columns, and prepared the data for machine learning.
 
@@ -40,7 +38,7 @@ The raw CSV isn't included in this repo (see `.gitignore`) — download it from 
 
 **Second leak, found later.** The same pattern is still there in the application fields. `property_value` (and `LTV`, which is blank for the same loans) is missing for 15,098 loans, and 99.99% of them defaulted. In the original notebook the two missing-value flags for these columns held about two thirds of the model's feature importance, so the ~89% score was still inflated. `dtir1` (debt-to-income) is missing for 24,121 loans that default 67.6% of the time against 16.3% when it is recorded. Filling blanks with the median makes it worse, because every blank loan lands on one exact value that a tree model can pick out.
 
-**Fix used by the app.** `train_model.py` trains only on loans where every application field is recorded, so no blank is ever filled in. The app's *The data leak* page shows the numbers side by side.
+**Fix used by the app.** `train_model.py` trains only on loans where every application field is recorded, so no blank is ever filled in. The app's *Data Leakage Audit* page shows the numbers side by side.
 
 ## Models Used
 - Logistic Regression
@@ -52,9 +50,15 @@ The raw CSV isn't included in this repo (see `.gitignore`) — download it from 
 ## Evaluation
 Models are compared on accuracy, precision, recall, F1 and ROC-AUC. About one loan in four defaults in the raw data, so accuracy alone says little and recall on the default class is the number to watch. The best model by ROC-AUC is the one deployed; Gradient Boosting uses the settings found by `RandomizedSearchCV` in the notebook.
 
-Current scores are on the app's *How it performs* page and come from `train_model.py`.
+Holdout test results across the 36,158 complete test loans (also shown on the app's *Model Performance* page):
 
-<!-- Paste the results table printed at the end of train_model.py here -->
+| Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Gradient Boosting** | **88.1%** | **81.8%** | **34.4%** | **0.485** | **0.819** |
+| Random Forest | 87.9% | 82.7% | 32.3% | 0.464 | 0.812 |
+| Decision Tree | 76.3% | 36.9% | 63.8% | 0.468 | 0.768 |
+| Logistic Regression | 70.1% | 30.3% | 64.2% | 0.412 | 0.744 |
+| K-Nearest Neighbors | 85.0% | 71.9% | 13.1% | 0.222 | 0.715 |
 
 ## Feature Selection Note
 I also tried LASSO (L1-regularized Logistic Regression) as a feature selection method, but used it only as a diagnostic, not to filter which features the other models could see. LASSO can only detect straight-line relationships between a feature and the target, so it isn't a fair judge of what a Random Forest or Gradient Boosting model can actually use. Each model instead does its own feature selection implicitly (tree models through their own splits, shown via feature importance and SHAP).
